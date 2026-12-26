@@ -78,4 +78,32 @@ input, textarea { background: var(--bg); color: var(--text); border: 1px solid v
   height: 180px;
   object-fit: cover;
   border-radius: 12px;
+}html,
+body {
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+section,
+.card,
+.project-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.projects-grid,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
 }
