@@ -1,0 +1,72 @@
+<main class="container">
+    <section class="hero">
+      <span class="badge">Available for freelance &amp; roles</span>
+      <h1>Building fast, clean web experiences.</h1>
+      <p class="lead">
+        Frontend / Full-stack developer focused on responsive UI, practical engineering, and clear product craft.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn secondary" href="#contact">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <section id="skills">
+      <h2>Core Stack</h2>
+      <div class="tags">
+        <span class="tag">React / Next.js</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Git &amp; Vercel</span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container nav" style="height:auto; padding:0;">
+      <span>© <span id="year"></span> Tun Aung Lwin</span>
+      <div class="nav-links">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const projects = [
+      {
+        title: "Project One",
+        desc: "Dashboard UI with responsive charts, keyboard shortcuts, and fast filtering.",
+        stack: ["Next.js", "TypeScript", "Tailwind"]
+      },
+      {
+        title: "Project Two",
+        desc: "Landing page and booking flow designed for high mobile conversion.",
+        stack: ["React", "CSS", "Vercel"]
+      },
+      {
+        title: "Project Three",
+        desc: "REST API client and notes workspace with offline-friendly state.",
+        stack: ["Node.js", "Vite", "SQLite"]
+      }
+    ];
+
+    const grid = document.getElementById("project-grid");
+    grid.innerHTML = projects.map(p => 
+      <article class="card">
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <div class="tags">${p.stack.map(s => <span class="tag">${s}</span>).join("")}</div>
+      </article>
+    ).join("");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
